@@ -1,0 +1,98 @@
+:root {
+  --bg: #fff; --fg: #0f1419; --muted: #536471; --line: #eff3f4; --hover: #f7f9f9; --accent: #1d9bf0;
+  color-scheme: light dark;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #000; --fg: #e7e9ea; --muted: #71767b; --line: #2f3336; --hover: #16181c; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); }
+a { color: var(--accent); text-decoration: none; }
+h1 { font-size: 20px; margin: 0; }
+h2 { font-size: 20px; margin: 0 0 12px; }
+h3 { font-size: 15px; margin: 16px 0 8px; }
+.muted { color: var(--muted); font-size: 14px; }
+.error { color: #f4212e; padding: 16px; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.loading { padding: 40px; text-align: center; color: var(--muted); }
+
+button { font: inherit; font-weight: 700; border-radius: 999px; padding: 6px 16px; cursor: pointer; border: 1px solid transparent; }
+button:disabled { opacity: .6; cursor: default; }
+button.primary { background: var(--accent); color: #fff; }
+button.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+button.big { width: 100%; padding: 14px; font-size: 17px; margin-top: 16px; }
+input, textarea { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; width: 100%; }
+
+.layout { display: grid; grid-template-columns: 260px minmax(0, 600px) 350px; justify-content: center; min-height: 100vh; }
+nav { position: sticky; top: 0; height: 100vh; padding: 8px 16px; display: flex; flex-direction: column; gap: 4px; }
+nav a { color: var(--fg); font-size: 20px; padding: 12px 16px; border-radius: 999px; }
+nav a:hover { background: var(--hover); }
+nav a.active { font-weight: 700; }
+nav a.brand { color: var(--accent); font-weight: 800; font-size: 24px; }
+nav .me { margin-top: auto; display: flex; gap: 10px; align-items: center; padding: 12px 0; }
+.badge { background: var(--accent); color: #fff; border-radius: 999px; font-size: 12px; padding: 1px 7px; vertical-align: middle; }
+
+main { border-left: 1px solid var(--line); border-right: 1px solid var(--line); min-height: 100vh; }
+main > header { position: sticky; top: 0; z-index: 1; padding: 14px 16px; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--line); }
+main > section > h2 { padding: 16px 16px 0; }
+
+aside { padding: 12px 24px; }
+aside section { border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+
+.avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; background: hsl(var(--h) 60% 45%); }
+.row { display: flex; gap: 10px; align-items: center; padding: 10px 0; }
+main .row { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.row.log code { font-weight: 700; width: 60px; }
+.m-PUT, .m-POST { color: #00ba7c; } .m-PATCH { color: #ffad1f; } .m-DELETE { color: #f4212e; }
+
+.composer { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.composer textarea { border: 0; font-size: 20px; resize: none; padding: 8px 0; }
+.composer-bar { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; }
+
+.post { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.post:hover { background: var(--hover); }
+.post-main { display: flex; gap: 12px; }
+.post .context { font-size: 13px; font-weight: 700; margin: -4px 0 4px 52px; }
+.lock { font-size: 12px; }
+.post .text { margin: 2px 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.post .media { width: 100%; max-height: 500px; border-radius: 16px; border: 1px solid var(--line); background: #000; }
+.actions { display: flex; gap: 16px; font-size: 13px; }
+video.broken { display: none; }
+
+.tabs { display: flex; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1; border-radius: 0; background: transparent; color: var(--muted); padding: 16px 0 0; font-weight: 500; }
+.tabs button:hover { background: var(--hover); }
+.tabs button span { display: inline-block; padding-bottom: 12px; border-bottom: 4px solid transparent; }
+.tabs button.active { color: var(--fg); font-weight: 700; }
+.tabs button.active span { border-color: var(--accent); }
+.status p { padding: 16px; margin: 0; text-align: center; }
+.show-new { width: 100%; border-radius: 0; background: transparent; color: var(--accent); font-weight: 400; padding: 14px; border-bottom: 1px solid var(--line); }
+.show-new:hover { background: var(--hover); }
+.empty { padding: 32px; }
+.empty h3 { font-size: 31px; margin: 0 0 8px; }
+.pad { padding: 0 16px; }
+.audience { color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; padding: 2px 8px; margin-top: 6px; }
+a.button { display: inline-block; font-weight: 700; border-radius: 999px; padding: 6px 16px; }
+a.button.primary { background: var(--accent); color: #fff; }
+
+dialog { border: 0; border-radius: 16px; padding: 12px 0 0; width: min(600px, 95vw); background: var(--bg); color: var(--fg); }
+dialog::backdrop { background: rgb(91 112 131 / .4); }
+dialog .close { margin-left: 12px; }
+dialog .composer { border: 0; }
+
+.login { max-width: 420px; margin: 12vh auto; padding: 32px; display: grid; gap: 16px; }
+.login .logo { font-size: 40px; font-weight: 800; color: var(--accent); }
+.login h1 { font-size: 56px; letter-spacing: -1px; }
+.login .sub { font-size: 31px; font-weight: 700; margin: 0; }
+.login label { display: grid; gap: 6px; font-weight: 700; }
+.login button { padding: 12px; }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 80px minmax(0, 1fr); }
+  aside { display: none; }
+  nav a { font-size: 0; } nav a .badge { font-size: 12px; }
+  nav a::first-letter { font-size: 20px; }
+  nav .me .grow, nav .me button { display: none; }
+  button.big { font-size: 0; padding: 14px 0; } button.big::after { content: "+"; font-size: 20px; }
+}
